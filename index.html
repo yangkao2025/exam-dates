@@ -46,7 +46,6 @@
     .hdr { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 2px 10px; padding: 14px 0 8px; }
     .hdr .brand { flex-basis: 100%; font-size: 12px; color: var(--muted); }
     .hdr h1 { font-size: 24px; font-weight: 800; letter-spacing: -.01em; }
-    .hdr .checked { font-size: 12px; color: var(--muted); }
     .test-banner { margin: 0 0 8px; padding: 6px 10px; border-radius: 8px; background: var(--amber-bg); color: var(--amber); font-size: 13px; }
 
     /* ── 搜尋 ── */
@@ -155,7 +154,6 @@
   <header class="hdr">
     <p class="brand" id="brand"></p>
     <h1 id="title">考照日期</h1>
-    <p class="checked">資料核對 <span id="checked"></span></p>
   </header>
   <p class="test-banner" id="testBanner" hidden></p>
 
@@ -299,7 +297,7 @@
     c.append(dl);
     if (ev.start && ev.end) c.append(el("p", `報名期間 ${readable(ev.start, today)} – ${readable(ev.end, today)}`, "line"));
     if (ev.city) c.append(el("p", "考區 " + ev.city, "line"));
-    c.append(el("p", [orgLabel(ev.group), ev.mode === "written" ? "筆試" : "固定梯次電腦測驗", ev.tentative ? "預定" : "", "核對 " + (ev.checked || SITE_CONFIG.checked)].filter(Boolean).join("・"), "meta"));
+    c.append(el("p", [orgLabel(ev.group), ev.mode === "written" ? "筆試" : "固定梯次電腦測驗", ev.tentative ? "預定" : ""].filter(Boolean).join("・"), "meta"));
     if (ev.state === "open" && dateOnly(ev.end) && ev.end === today) c.append(el("p", "今日截止，確切時間請查官網", "hint"));
     if (ev.state === "open" && dateOnly(ev.start) && ev.start === today) c.append(el("p", "今日開放報名，確切時間請查官網", "hint"));
 
@@ -490,7 +488,6 @@
   // ── 初始化 ──────────────────────────────────────────────
   $("brand").textContent = SITE_CONFIG.brand || "";
   $("title").textContent = SITE_CONFIG.title; document.title = SITE_CONFIG.title;
-  $("checked").textContent = SITE_CONFIG.checked;
   $("pub").textContent = SITE_CONFIG.publisherName; $("pub").href = SITE_CONFIG.publisherUrl;
   const sel = $("organizer");
   [...new Set(SUBJECTS.map(s => s.group))].forEach(g => { const o = el("option", orgLabel(g)); o.value = g; sel.append(o); });

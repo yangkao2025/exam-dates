@@ -21,7 +21,7 @@
 //    group     覆蓋辦理單位（例如金融常識 12/6 是證基會辦）
 //    tentative true＝官方「預定」時程，卡片加註「預定」
 //    cancelled true＝官方取消，網頁自動移出
-//    checked   這筆的核對日（卡片會顯示「核對 YYYY/MM/DD」）；沒寫就用 SITE_CONFIG.checked
+//    checked   這筆的核對日（內部紀錄，網頁不顯示）；沒寫就視為 SITE_CONFIG.checked
 //              ⚠️ SITE_CONFIG.checked 代表「全站資料最後更新日」；只重核對部分場次時，請在那幾筆填 checked，別改全站日期
 //
 //  報名狀態、近一個月快捷、歷史場次都由 index.html 依臺灣時間自動算，
@@ -31,7 +31,7 @@
 const SITE_CONFIG = {
   title: "考照日期",
   brand: "東展＆廣懋｜考照書店",
-  checked: "2026/11/17",          // 資料核對日（每次更新改這裡）
+  checked: "2026/11/17",          // 資料核對日（內部紀錄，網頁不顯示；每次更新改這裡）
   publisherName: "東展出版社",
   publisherUrl: "https://www.dongjaan.com/",
   timeZone: "Asia/Taipei"
