@@ -3,7 +3,7 @@
 //
 //  三個區塊：
 //    SITE_CONFIG  網站標題、資料核對日
-//    SUBJECTS     考科清單（32 科）：名稱、簡稱、辦理單位、別名、官方連結
+//    SUBJECTS     考科清單（33 科）：名稱、簡稱、辦理單位、別名、官方連結
 //    SESSIONS     場次清單：每筆一場（同一科不同日期＝不同筆）
 //
 //  SESSIONS 欄位說明：
@@ -168,6 +168,11 @@ const SUBJECTS = [
     computer: "https://examweb.sfi.org.tw/regEXAM/index.aspx",
     alias: "資產證券化 證券化" },
 
+  // ── 保發中心 ──
+  { id: "investment-insurance", name: "投資型保險商品業務員資格測驗", short: "投資型保險", group: "tii",
+    official: "https://edu.tii.org.tw/exam/users/exam_intro/1",
+    alias: "投資型 投資型保險 投資型保單 投資型商品 投資型保險商品 投資型業務員 保險業務員" },
+
   // ── iPAS（固定梯次電腦測驗）──
   { id: "ipas-netzero", name: "淨零碳規劃管理師能力鑑定", short: "淨零碳", group: "ipas",
     official: "https://ipd.nat.gov.tw/ipas/certification/NZ/exam-info",
@@ -184,6 +189,9 @@ const SFI_116 = "https://webline.sfi.org.tw/download/test_ftp/%E5%B9%B4%E5%BA%A6
 const SFI_ESG = "https://www.sfi.org.tw/Node?id=270";                                // 永續發展筆試時程（六場）
 const IPAS_NZ = "https://ipd.nat.gov.tw/ipas/certification/NZ/exam-info";
 const IPAS_AI = "https://ipd.nat.gov.tw/ipas/certification/AIAP/exam-info";
+const TII_INV_116 = "https://edu.tii.org.tw/exam/users/message_download/681";   // 保發中心 116年度投資型保險商品業務員應試簡章（115/11/20 公告，PDF）
+const TII_INV_LIST = "https://edu.tii.org.tw/exam/users/exam_list/1";           // 保發中心 投資型 測驗場次清單（報名入口）
+const TII_AMPM = "上午或下午，不可指定";                                  // 簡章：依報考人數安排上午場或下午場，考生不得指定
 const TABF4 = "臺北、臺中、高雄、花蓮";
 const CITY3 = "臺北、臺中、高雄";   // 臺北、臺中、高雄三考區（金研院月考、證基會、保發中心共用）
 
@@ -261,6 +269,24 @@ const SESSIONS = [
   { id: "esg-tabf", group: "tii", mode: "written", date: "2027-01-24", start: "2026-11-02", end: "2026-12-23", source: "https://edu.tii.org.tw/exam/users/exam_show/1164", link: "https://edu.tii.org.tw/exam/users/exam_show/1164", city: CITY3, time: "10:00–11:30" },
   // 116 年第 3 次 5/30 由保發中心辦，日期來自證基會永續筆試年度表（六場共用）；保發中心尚未公告該場明細，公告後改 source/link 並拿掉 tentative
   { id: "esg-tabf", group: "tii", mode: "written", date: "2027-05-30", start: "2027-03-08", end: "2027-04-28", source: SFI_ESG, link: "https://edu.tii.org.tw/", tentative: true },
+
+  // ════════ 保發中心 投資型保險商品業務員（2026/11/23 新增）════════
+  // 115 年 12/13 場：依報名系統場次頁（個人報名 11/12–11/19，已截止；115 年簡章暫定表寫到 11/20 12:00，以系統為準）
+  { id: "investment-insurance", mode: "written", date: "2026-12-13", start: "2026-11-12", end: "2026-11-19", source: "https://edu.tii.org.tw/exam/users/exam_show/1165", city: CITY3, time: TII_AMPM, checked: "2026/11/23" },
+  // 116 年度簡章表列 12 場，官方標「(暫定)」→ tentative；報名日期取「個人報名日期」欄（00:00 起、12:00 止；團體報名另有期間，由壽險公司代報）
+  // 某場開放報名後，場次清單會出現該場頁面：核對一致再拿掉 tentative、source 改成該場頁
+  { id: "investment-insurance", mode: "written", date: "2027-01-10", start: "2026-12-10T00:00", end: "2026-12-18T12:00", source: TII_INV_116, link: TII_INV_LIST, city: CITY3, time: TII_AMPM, tentative: true, checked: "2026/11/23" },
+  { id: "investment-insurance", mode: "written", date: "2027-02-14", start: "2027-01-11T00:00", end: "2027-01-19T12:00", source: TII_INV_116, link: TII_INV_LIST, city: CITY3, time: TII_AMPM, tentative: true, checked: "2026/11/23" },
+  { id: "investment-insurance", mode: "written", date: "2027-03-14", start: "2027-02-11T00:00", end: "2027-02-19T12:00", source: TII_INV_116, link: TII_INV_LIST, city: CITY3 + "、澎湖", time: TII_AMPM, tentative: true, checked: "2026/11/23" },
+  { id: "investment-insurance", mode: "written", date: "2027-04-11", start: "2027-03-11T00:00", end: "2027-03-19T12:00", source: TII_INV_116, link: TII_INV_LIST, city: CITY3 + "、花蓮", time: TII_AMPM, tentative: true, checked: "2026/11/23" },
+  { id: "investment-insurance", mode: "written", date: "2027-05-23", start: "2027-04-21T00:00", end: "2027-04-29T12:00", source: TII_INV_116, link: TII_INV_LIST, city: CITY3, time: TII_AMPM, tentative: true, checked: "2026/11/23" },
+  { id: "investment-insurance", mode: "written", date: "2027-06-27", start: "2027-05-27T00:00", end: "2027-06-04T12:00", source: TII_INV_116, link: TII_INV_LIST, city: CITY3, time: TII_AMPM, tentative: true, checked: "2026/11/23" },
+  { id: "investment-insurance", mode: "written", date: "2027-07-25", start: "2027-06-24T00:00", end: "2027-07-02T12:00", source: TII_INV_116, link: TII_INV_LIST, city: CITY3, time: TII_AMPM, tentative: true, checked: "2026/11/23" },
+  { id: "investment-insurance", mode: "written", date: "2027-08-22", start: "2027-07-22T00:00", end: "2027-07-30T12:00", source: TII_INV_116, link: TII_INV_LIST, city: CITY3, time: TII_AMPM, tentative: true, checked: "2026/11/23" },
+  { id: "investment-insurance", mode: "written", date: "2027-09-19", start: "2027-08-19T00:00", end: "2027-08-27T12:00", source: TII_INV_116, link: TII_INV_LIST, city: CITY3 + "、金門", time: TII_AMPM, tentative: true, checked: "2026/11/23" },
+  { id: "investment-insurance", mode: "written", date: "2027-10-17", start: "2027-09-14T00:00", end: "2027-09-22T12:00", source: TII_INV_116, link: TII_INV_LIST, city: CITY3 + "、花蓮", time: TII_AMPM, tentative: true, checked: "2026/11/23" },
+  { id: "investment-insurance", mode: "written", date: "2027-11-14", start: "2027-10-13T00:00", end: "2027-10-21T12:00", source: TII_INV_116, link: TII_INV_LIST, city: CITY3, time: TII_AMPM, tentative: true, checked: "2026/11/23" },
+  { id: "investment-insurance", mode: "written", date: "2027-12-12", start: "2027-11-11T00:00", end: "2027-11-19T12:00", source: TII_INV_116, link: TII_INV_LIST, city: CITY3, time: TII_AMPM, tentative: true, checked: "2026/11/23" },
 
   // ════════ 金研院 116 年度（2027）四場 — 官網年度時程已公告（2026/11/17 核對）════════
   // 第1場 3/14（日）（報名 1/19 10:00–2/22 17:00）
