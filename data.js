@@ -31,7 +31,7 @@
 const SITE_CONFIG = {
   title: "考照日期",
   brand: "東展＆廣懋｜考照書店",
-  checked: "2026/11/17",          // 資料核對日（內部紀錄，網頁不顯示；每次更新改這裡）
+  checked: "2026/12/07",          // 資料核對日（內部紀錄，網頁不顯示；每次更新改這裡）
   publisherName: "東展出版社",
   publisherUrl: "https://www.dongjaan.com/",
   timeZone: "Asia/Taipei"
@@ -275,7 +275,7 @@ const SESSIONS = [
   { id: "investment-insurance", mode: "written", date: "2026-12-13", start: "2026-11-12", end: "2026-11-19", source: "https://edu.tii.org.tw/exam/users/exam_show/1165", city: CITY3, time: TII_AMPM, checked: "2026/11/23" },
   // 116 年度簡章表列 12 場，官方標「(暫定)」→ tentative；報名日期取「個人報名日期」欄（00:00 起、12:00 止；團體報名另有期間，由壽險公司代報）
   // 某場開放報名後，場次清單會出現該場頁面：核對一致再拿掉 tentative、source 改成該場頁
-  { id: "investment-insurance", mode: "written", date: "2027-01-10", start: "2026-12-10T00:00", end: "2026-12-18T12:00", source: TII_INV_116, link: TII_INV_LIST, city: CITY3, time: TII_AMPM, tentative: true, checked: "2026/11/23" },
+  { id: "investment-insurance", mode: "written", date: "2027-01-10", start: "2026-12-10T00:00", end: "2026-12-18T12:00", source: "https://edu.tii.org.tw/exam/users/exam_show/1168", link: "https://edu.tii.org.tw/exam/users/exam_show/1168", city: CITY3, time: TII_AMPM, checked: "2026/12/07" },   // 2026/12/07 場次頁（投資型1160110）上架，核對一致轉正
   { id: "investment-insurance", mode: "written", date: "2027-02-14", start: "2027-01-11T00:00", end: "2027-01-19T12:00", source: TII_INV_116, link: TII_INV_LIST, city: CITY3, time: TII_AMPM, tentative: true, checked: "2026/11/23" },
   { id: "investment-insurance", mode: "written", date: "2027-03-14", start: "2027-02-11T00:00", end: "2027-02-19T12:00", source: TII_INV_116, link: TII_INV_LIST, city: CITY3 + "、澎湖", time: TII_AMPM, tentative: true, checked: "2026/11/23" },
   { id: "investment-insurance", mode: "written", date: "2027-04-11", start: "2027-03-11T00:00", end: "2027-03-19T12:00", source: TII_INV_116, link: TII_INV_LIST, city: CITY3 + "、花蓮", time: TII_AMPM, tentative: true, checked: "2026/11/23" },
