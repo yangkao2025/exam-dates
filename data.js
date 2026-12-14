@@ -31,7 +31,7 @@
 const SITE_CONFIG = {
   title: "考照日期",
   brand: "東展＆廣懋｜考照書店",
-  checked: "2026/12/07",          // 資料核對日（內部紀錄，網頁不顯示；每次更新改這裡）
+  checked: "2026/12/14",         // 資料核對日（內部紀錄，網頁不顯示；每次更新改這裡）
   publisherName: "東展出版社",
   publisherUrl: "https://www.dongjaan.com/",
   timeZone: "Asia/Taipei"
@@ -267,8 +267,8 @@ const SESSIONS = [
 
   // ════════ 保發中心 永續發展 116 年第 1 次 1/24（報名 11/2–12/23）════════
   { id: "esg-tabf", group: "tii", mode: "written", date: "2027-01-24", start: "2026-11-02", end: "2026-12-23", source: "https://edu.tii.org.tw/exam/users/exam_show/1164", link: "https://edu.tii.org.tw/exam/users/exam_show/1164", city: CITY3, time: "10:00–11:30" },
-  // 116 年第 3 次 5/30 由保發中心辦，日期來自證基會永續筆試年度表（六場共用）；保發中心尚未公告該場明細，公告後改 source/link 並拿掉 tentative
-  { id: "esg-tabf", group: "tii", mode: "written", date: "2027-05-30", start: "2027-03-08", end: "2027-04-28", source: SFI_ESG, link: "https://edu.tii.org.tw/", tentative: true },
+  // 116 年第 3 次 5/30 由保發中心辦，日期與報名時刻來自證基會「永續發展基礎能力測驗116年度筆試預定辦理時程」PDF（2026/12/14 核對）；保發中心尚未公告該場明細，公告後改 source/link 並拿掉 tentative
+  { id: "esg-tabf", group: "tii", mode: "written", date: "2027-05-30", start: "2027-03-08T00:00", end: "2027-04-28T17:00", source: "https://webline.sfi.org.tw/download/test_ftp/%E6%B0%B8%E7%BA%8C%E7%AD%86%E8%A9%A6%E6%B8%AC%E9%A9%97%E6%99%82%E7%A8%8B%E8%A1%A8.pdf", link: "https://edu.tii.org.tw/", tentative: true },
 
   // ════════ 保發中心 投資型保險商品業務員（2026/11/23 新增）════════
   // 115 年 12/13 場：依報名系統場次頁（個人報名 11/12–11/19，已截止；115 年簡章暫定表寫到 11/20 12:00，以系統為準）
@@ -338,7 +338,7 @@ const SESSIONS = [
   { id: "futures-associate",    mode: "written", date: "2027-08-01", start: "2027-05-05", end: "2027-06-25", source: SFI_116, tentative: true },
   { id: "futures-analyst",      mode: "written", date: "2027-08-01", start: "2027-05-05", end: "2027-06-25", source: SFI_116, tentative: true },
   { id: "enterprise-control",   mode: "written", date: "2027-08-01", start: "2027-05-05", end: "2027-06-25", source: SFI_116, tentative: true },
-  { id: "esg-sfi",              mode: "written", date: "2027-08-01", start: "2027-05-05", end: "2027-06-25", source: SFI_ESG, tentative: true },
+  { id: "esg-sfi",              mode: "written", date: "2027-08-01", start: "2027-05-05T09:00", end: "2027-06-25T24:00", source: "https://webline.sfi.org.tw/download/test_ftp/%E6%B0%B8%E7%BA%8C%E7%AD%86%E8%A9%A6%E6%B8%AC%E9%A9%97%E6%99%82%E7%A8%8B%E8%A1%A8.pdf", tentative: true },   // 報名時刻：永續 116 年度筆試預定時程 PDF（2026/12/14 核對）
   { id: "jinrong-changshi", group: "sfi", mode: "written", date: "2027-08-01", start: "2027-05-05", end: "2027-06-25", source: SFI_116, city: "臺中、高雄", tentative: true },
   // 第3次 12/5（報名 9/1–10/29）
   { id: "securities-associate", mode: "written", date: "2027-12-05", start: "2027-09-01", end: "2027-10-29", source: SFI_116, tentative: true },
@@ -347,7 +347,7 @@ const SESSIONS = [
   { id: "futures-associate",    mode: "written", date: "2027-12-05", start: "2027-09-01", end: "2027-10-29", source: SFI_116, tentative: true },
   { id: "futures-analyst",      mode: "written", date: "2027-12-05", start: "2027-09-01", end: "2027-10-29", source: SFI_116, tentative: true },
   { id: "enterprise-control",   mode: "written", date: "2027-12-05", start: "2027-09-01", end: "2027-10-29", source: SFI_116, tentative: true },
-  { id: "esg-sfi",              mode: "written", date: "2027-12-05", start: "2027-09-01", end: "2027-10-29", source: SFI_ESG, tentative: true },
+  { id: "esg-sfi",              mode: "written", date: "2027-12-05", start: "2027-09-01T09:00", end: "2027-10-29T24:00", source: "https://webline.sfi.org.tw/download/test_ftp/%E6%B0%B8%E7%BA%8C%E7%AD%86%E8%A9%A6%E6%B8%AC%E9%A9%97%E6%99%82%E7%A8%8B%E8%A1%A8.pdf", tentative: true },   // 報名時刻：永續 116 年度筆試預定時程 PDF（2026/12/14 核對）
   { id: "fangzhi-xiqian", group: "sfi", mode: "written", date: "2027-12-05", start: "2027-09-01", end: "2027-10-29", source: SFI_116, tentative: true },
   { id: "jinrong-changshi", group: "sfi", mode: "written", date: "2027-12-05", start: "2027-09-01", end: "2027-10-29", source: SFI_116, city: "臺中、高雄", tentative: true }
 ];
